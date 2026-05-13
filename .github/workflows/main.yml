@@ -1,0 +1,22 @@
+name: Build Hermes WebUI Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Pull and save Docker image
+        run: |
+          docker pull linjiahao004/hermes_webui:latest
+          docker save -o hermes_webui.tar linjiahao004/hermes_webui:latest
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-webui-image
+          path: hermes_webui.tar
